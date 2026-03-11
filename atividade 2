@@ -4,38 +4,29 @@ def resolver_monolito():
         'B': {'M': 0, 'V': 0, 'N': 0},
         'C': {'M': 0, 'V': 0, 'N': 0}
     }
-    
     print("--- Registro de Elevadores (Digite 'sair' no elevador para encerrar) ---")
-
     while True:
         elevador = input("Elevador utilizado (A, B ou C): ").upper().strip()
         if elevador == 'SAIR': break
-        
         if elevador not in ['A', 'B', 'C'] or not elevador:
             print("Erro: Elevador inexistente ou vazio.")
             continue
         periodo = input("Período (M-Matutino, V-Vespertino, N-Noturno): ").upper().strip()
-        
         if periodo not in ['M', 'V', 'N'] or not periodo:
             print("Erro: Período inexistente ou vazio.")
             continue
         dados[elevador][periodo] += 1
     totais_elevador = {e: sum(dados[e].values()) for e in dados}
-
     totais_periodo = {
         'M': sum(dados[e]['M'] for e in dados),
         'V': sum(dados[e]['V'] for e in dados),
         'N': sum(dados[e]['N'] for e in dados)
     }
-
     elevador_mais_usado = max(totais_elevador, key=totais_elevador.get)
     periodo_fluxo_elevador = max(dados[elevador_mais_usado], key=dados[elevador_mais_usado].get)
-
     periodo_geral_mais_usado = max(totais_periodo, key=totais_periodo.get)
-    
     mais_votos = max(totais_periodo.values())
     menos_votos = min(totais_periodo.values())
-    
     if mais_votos > 0:
         diferenca_pct = ((mais_votos - menos_votos) / mais_votos) * 100
     else:
